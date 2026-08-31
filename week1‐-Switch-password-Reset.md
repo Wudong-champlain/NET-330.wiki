@@ -2,14 +2,6 @@
 > **Tools:** PuTTY, Console Cable
 > **Connection:** COM3, 9600 baud, 8 data bits, no parity, 1 stop bit
 
-## Table of Contents
-- [ Install and Configure PuTTY](#-install-and-configure-putty)
-- [ Connect to the Switch](#-connect-to-the-switch)
-- [ Initialize Flash and Rename Config](#-initialize-flash-and-rename-config)
-- [ Reset the Switch Password](#-reset-the-switch-password)
-- [ Router Password Recovery](#️-router-password-recovery)
-- [ Troubleshooting](#️-troubleshooting)
-
 ##  Install and Configure PuTTY
 
 **Local machine**
