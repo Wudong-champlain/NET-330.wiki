@@ -47,7 +47,7 @@ This lab builds a small three-site enterprise network in Packet Tracer. Each sit
 | EA pc | 192.168.31.10 | 255.255.255.0 | 192.168.31.1 |
 
 <img width="750" height="381" alt="image" src="https://github.com/user-attachments/assets/0c501cb5-dae4-4ede-b5e9-65e4f2815660" />
-<img width="2000" height="760" alt="image" src="https://github.com/user-attachments/assets/8e763468-797b-4193-8d2f-db50ef9164f3" />
+<img width="2112" height="609" alt="image" src="https://github.com/user-attachments/assets/ca2ee469-ac32-413d-9ac3-a7ebb7453b3e" />
 
 
 ---
