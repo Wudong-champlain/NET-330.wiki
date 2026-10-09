@@ -3,42 +3,6 @@
 ## Objective
 Configure PAT (Port Address Translation) on Router1 so that all private PCs on the 192.168.0.0/24 network share a single public IP address (30.0.0.120) when communicating with the external server (20.0.0.2). Unlike static NAT (one-to-one) or dynamic NAT (pool of equal size), PAT lets many inside hosts share one outside address by tracking connections with port numbers.
 
-## Topology
-
-| Device | Role | Connects To |
-|---|---|---|
-| PC0–PC5 | Client PCs | 2960-24TT Switch |
-| 2960-24TT Switch | L2 Switch | Router1 Fa0/0 |
-| Router1 (1841) | NAT device, 192.168.0.0/24 LAN | Router2 via Serial 0/0/0 |
-| Router2 (1841) | Routes to server network | Server0 via Fa0/0 |
-| Server0 | External server | Router2 Fa0/0 |
-
-## Addressing Table
-
-| Device | Interface | IP Address | Subnet Mask | Default Gateway |
-|---|---|---|---|---|
-| PC0 | NIC | 192.168.0.2 | 255.255.255.0 | 192.168.0.1 |
-| PC1 | NIC | 192.168.0.3 | 255.255.255.0 | 192.168.0.1 |
-| PC2 | NIC | 192.168.0.4 | 255.255.255.0 | 192.168.0.1 |
-| PC3 | NIC | 192.168.0.5 | 255.255.255.0 | 192.168.0.1 |
-| PC4 | NIC | 192.168.0.6 | 255.255.255.0 | 192.168.0.1 |
-| PC5 | NIC | 192.168.0.7 | 255.255.255.0 | 192.168.0.1 |
-| Router1 | Fa0/0 | 192.168.0.1 | 255.255.255.0 | — |
-| Router1 | Serial 0/0/0 | 30.0.0.1 | 255.0.0.0 | — |
-| Router2 | Serial 0/0/0 | 30.0.0.2 | 255.0.0.0 | — |
-| Router2 | Fa0/0 | 20.0.0.1 | 255.0.0.0 | — |
-| Server0 | NIC | 20.0.0.2 | 255.0.0.0 | 20.0.0.1 |
-
-## PAT Configuration Summary
-
-| Setting | Value |
-|---|---|
-| Inside network | 192.168.0.0/24 |
-| NAT pool name | test |
-| Public (outside) IP | 30.0.0.120 |
-| Access list | 1 (permits 192.168.0.0/24) |
-| Overload | Yes — allows many inside hosts to share the one public IP |
-
 ## Device Configuration
 
 ### Router1
