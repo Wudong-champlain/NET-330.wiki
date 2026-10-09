@@ -36,6 +36,7 @@ Configure static NAT on R1 to translate a web server's private IP address (10.0.
 
 ### R1
 
+```text
 enable
 configure terminal
 hostname R1
@@ -48,10 +49,11 @@ ip address 20.0.0.2 255.0.0.0
 no shutdown
 exit
 ip route 30.0.0.0 255.0.0.0 20.0.0.1
-
+```
 
 ### R0
 
+```text
 enable
 configure terminal
 hostname R0
@@ -66,21 +68,24 @@ bandwidth 64
 no shutdown
 exit
 ip route 50.0.0.0 255.0.0.0 20.0.0.2
-
+```
 
 ## Setting NAT Interfaces (R1)
 
+```text
 interface fastEthernet 0/0
 ip nat inside
 exit
 interface serial 0/0/0
 ip nat outside
 exit
-
+```
 
 ## Commands for Static NAT (R1)
 
+```text
 ip nat inside source static 10.0.0.2 50.0.0.1
+```
 
 
 This maps the server's private address (10.0.0.2) to the public address (50.0.0.1) so PCs on the 30.0.0.0/8 network can reach it without knowing the real internal IP.
