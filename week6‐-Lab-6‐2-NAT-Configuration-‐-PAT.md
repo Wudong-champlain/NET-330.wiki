@@ -70,6 +70,9 @@ Tie it together with `overload` — this is what makes it PAT instead of plain d
 ```text
 ip nat inside source list 1 pool test overload
 ```
+```text
+exit
+```
 
 ## Verification
 
