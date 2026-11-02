@@ -2,7 +2,25 @@
 > **Course:** NET-330
 > **Lab:** Build a Network Challenge 1: Foster 202 Co.
 
-This lab covers building out the Foster 202 Co. half of a larger network in Packet Tracer: two sites, Burlington (BTV) and Montreal (MTL), connected over a serial WAN link. BTV has a 3550 multilayer switch routing between a Users VLAN and a Data Center VLAN. The goal was single-area OSPF (area 0) carrying all routes between sites, with no static routes anywhere, and a successful ping between every laptop on the network. ISP and remote-site connectivity (where BGP comes in) is a separate lab and wasn't touched here.
+## Topology
+
+BTV-Router and MTL-Router connect to each other over a point-to-point serial link. On the BTV side, BTV-Router connects down to a 3550 multilayer switch, which routes between two VLANs: Users and Data Center. On the MTL side, MTL-Router connects to a plain Layer 2 switch with one laptop attached. BTV-Router also has a separate link to Vermont-ISP, which is part of a later lab and was left unconfigured here.
+
+```
+      BTV-Router ======= Serial0/1/0 ======= MTL-Router
+          |            172.16.0.0/30               |
+   FastEthernet0/0                          FastEthernet0/0
+   172.16.10.1 (VLAN 10)                    172.16.20.1
+          |                                          |
+BTV-Dist-MultiLayerSwitch                    MTL-2950-Switch
+  (routes VLAN 5 / VLAN 6)                  (Layer 2 only)
+      /            \                                 |
+ Fa0/2: VLAN 5   Fa0/3: VLAN 6                 Montreal Laptop
+172.16.5.0/24   172.16.6.0/24                   172.16.20.2
+     |                |
+User-Laptop    DataCenter-Station
+172.16.5.2        172.16.6.2
+```
 
 ##  Addressing Table
 
